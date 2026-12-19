@@ -59,5 +59,6 @@
 ```bash
 git clone https://github.com/твой_ник/название_репо.git
 cd название_репо
+```
 
 <img width="1869" height="933" alt="image" src="https://github.com/user-attachments/assets/fd5ebb73-9b62-4cc4-b35a-99b94792087f" />
