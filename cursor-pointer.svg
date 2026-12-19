@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Котик -->
+  <g transform="translate(2,2)" filter="url(#glow)">
+    <!-- ушки -->
+    <polygon points="2,9 5,1 9,9" fill="#ff2bd6"/>
+    <polygon points="11,9 15,1 18,9" fill="#ff2bd6"/>
+    <!-- голова -->
+    <circle cx="10" cy="13" r="9" fill="#ff2bd6"/>
+    <!-- глаза -->
+    <circle cx="6.5" cy="13" r="1.4" fill="#07070d"/>
+    <circle cx="13.5" cy="13" r="1.4" fill="#07070d"/>
+    <!-- носик и рот -->
+    <path d="M9 16 Q10 17.5 11 16" stroke="#07070d" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <!-- усы -->
+    <path d="M1 14 L5 14 M15 14 L19 14" stroke="#07070d" stroke-width="0.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Палец (указывает вверх, точка привязки — кончик пальца) -->
+  <g transform="translate(18,10)" filter="url(#glow)">
+    <!-- палец -->
+    <rect x="3" y="0" width="5" height="13" rx="2.5" fill="#00f0ff" stroke="#07070d" stroke-width="1"/>
+    <!-- ладонь/кулак -->
+    <path d="M1 10 Q1 19 6 20 L12 20 Q15 19 15 14 L15 10 Q15 8 13 8 L7 8 L7 5 Q7 3 5 3 Q3 3 3 5 Z"
+          fill="#00f0ff" stroke="#07070d" stroke-width="1"/>
+    <!-- линии сгибов -->
+    <path d="M7 12 L7 17 M10 12 L10 17" stroke="#07070d" stroke-width="0.7" stroke-linecap="round"/>
+  </g>
+</svg>

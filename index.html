@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐱 Мои финансы — FullHD Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ЭКРАН ВХОДА / РЕГИСТРАЦИИ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-cat">🐱</div>
+      <h1 class="auth-title">Мои финансы</h1>
+      <p class="auth-subtitle">Котик охраняет твои деньги ✨</p>
+
+      <!-- Ретровейв-визуализация -->
+      <div class="retro-eq" id="retro-eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <input type="text" id="auth-name" placeholder="Имя профиля" maxlength="20" required autocomplete="off">
+        <input type="password" id="auth-pin" placeholder="Пин-код (4 цифры)" inputmode="numeric" maxlength="4" required>
+        <div class="auth-buttons">
+          <button type="submit" name="mode" value="login" class="btn-login">Войти</button>
+          <button type="submit" name="mode" value="register" class="btn-register">Создать</button>
+        </div>
+      </form>
+
+      <p id="auth-error" class="auth-error"></p>
+      <p class="auth-hint">Данные хранятся локально в браузере</p>
+
+      <!-- Кнопка ретровейв-музыки -->
+      <button type="button" id="music-toggle" class="music-toggle" title="Ретровейв вкл/выкл">
+        🔊 <span id="music-label">Ретровейв</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ ДАШБОРД -->
+  <div id="app-screen" class="app-screen hidden">
+    <div class="dashboard">
+
+      <!-- ШАПКА -->
+      <header class="dash-header">
+        <div class="brand">
+          <span class="brand-cat">🐾</span>
+          <h1>Мои финансы</h1>
+        </div>
+        <div class="header-right">
+          <div class="clock" id="clock">--:--:--</div>
+          <div class="user-bar">
+            <span id="user-name">—</span>
+            <button id="logout-btn" class="logout-btn">Выйти</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ОСНОВНАЯ СЕТКА -->
+      <main class="dash-main">
+
+        <!-- ЛЕВАЯ КОЛОНКА -->
+        <aside class="left-col">
+
+          <!-- ФОРМА -->
+          <section class="panel form-panel">
+            <h2 class="panel-title">➕ Новая операция</h2>
+            <form id="tx-form" class="form">
+              <input type="number" id="amount" placeholder="Сумма" min="0.01" step="0.01" required>
+              <input type="text" id="desc" placeholder="Описание" required autocomplete="off">
+              <select id="category" class="category-select" required></select>
+              <div class="buttons">
+                <button type="submit" name="type" value="income" class="btn-income">Доход</button>
+                <button type="submit" name="type" value="expense" class="btn-expense">Расход</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- БАЛАНС -->
+          <section class="balance-card">
+            <span class="balance-label">Баланс</span>
+            <span class="balance-value" id="balance">0 ₽</span>
+          </section>
+
+          <!-- СТАТ-ПАНЕЛИ -->
+          <section class="stat-row">
+            <div class="stat-card">
+              <span class="stat-label">Средний расход в день</span>
+              <span class="stat-value" id="stat-avg">0 ₽</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Топ категория</span>
+              <span class="stat-value" id="stat-top">—</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Самый большой расход</span>
+              <span class="stat-value" id="stat-max">0 ₽</span>
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- ПРАВАЯ КОЛОНКА -->
+        <section class="right-col">
+
+          <!-- ТАБЛИЦА -->
+          <div class="panel table-panel">
+            <h2 class="panel-title">📋 История операций</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Тип</th>
+                    <th>Сумма</th>
+                    <th>Описание</th>
+                    <th>Категория</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-body"></tbody>
+              </table>
+              <p id="empty" class="empty">Пока пусто… Котик ждёт твою первую операцию 🐈</p>
+            </div>
+          </div>
+
+          <!-- ИТОГИ -->
+          <footer class="totals">
+            <span>Всего доходов: <strong id="total-income">0 ₽</strong></span>
+            <span>Всего расходов: <strong id="total-expense">0 ₽</strong></span>
+          </footer>
+
+        </section>
+      </main>
+
+      <!-- ГРАФИКИ -->
+      <section class="charts">
+        <div class="chart-card">
+          <h3>🍩 Расходы по категориям</h3>
+          <canvas id="chart-donut"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>📊 Доходы и расходы по месяцам</h3>
+          <canvas id="chart-bars"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>📈 Динамика баланса</h3>
+          <canvas id="chart-line"></canvas>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА ДОНАТА -->
+  <a id="donate-btn" class="donate-btn"
+     href="https://www.donationalerts.com/r/RealVoland"
+     target="_blank" rel="noopener noreferrer"
+     title="Поддержать котика 💚">
+    <span class="donate-icon">💸</span>
+    <span class="donate-text">Донат</span>
+  </a>
+
+  <!-- КОТИК-МАСКОТ -->
+  <div class="mascot" id="mascot" title="Мяу!">🐱</div>
+
+  <!-- ВСПЛЫШКА ДОНАТА -->
+  <div id="donate-toast" class="donate-toast hidden">
+    <span class="toast-cat">🐱</span>
+    <span>Спасибо, братан! Котик доволен 💚</span>
+  </div>
+
+  <!-- CANVAS ДЛЯ САЛЮТОВ -->
+  <canvas id="fx-canvas"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="effects.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
