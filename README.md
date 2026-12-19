@@ -70,6 +70,7 @@ cd название_репо
 ├── effects.js          # Canvas-салюты и Web Audio ретровейв
 ├── cursor-default.svg  # Кот со стрелкой
 └── cursor-pointer.svg  # Кот с пальцем
+```
 
 ## 🎮 Как пользоваться
 
